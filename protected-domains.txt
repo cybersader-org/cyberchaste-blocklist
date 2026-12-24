@@ -1,0 +1,56 @@
+# Protected host names that must never appear in a compiled block list.
+# Every listed host and every one of its parent suffixes is rejected during verification.
+
+# Widely used Linux distribution and infrastructure sites that must never be blocked.
+debian.org
+archlinux.org
+
+# Widely used operating-system update, time, and certificate infrastructure hosts.
+apple.com
+icloud.com
+time.apple.com
+captive.apple.com
+ocsp.apple.com
+mzstatic.com
+crl.apple.com
+cdn-apple.com
+updates.cdn-apple.com
+
+# Public family-filtering DNS service hosts.
+family-filter-dns.cleanbrowsing.org
+doh.cleanbrowsing.org
+
+# Public code hosting, CDN, and widely used sites that must never be blocked.
+github.com
+githubusercontent.com
+jsdelivr.net
+cdn.jsdelivr.net
+raw.githubusercontent.com
+objects.githubusercontent.com
+objects-origin.githubusercontent.com
+release-assets.githubusercontent.com
+github-releases.githubusercontent.com
+google.com
+cloudflare.com
+microsoft.com
+amazon.com
+wikipedia.org
+
+# Multi-label public suffixes whose inclusion would block many unrelated sites.
+co.uk
+org.uk
+gov.uk
+ac.uk
+com.au
+net.au
+org.au
+edu.au
+co.jp
+ne.jp
+or.jp
+com.br
+co.nz
+co.za
+co.in
+com.mx
+com.cn

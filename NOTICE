@@ -1,0 +1,39 @@
+Compiled block list source notice
+=================================
+
+The compiled block list artifacts (`blocklist.ccbl1`) distributed through this
+repository's GitHub Releases, as well as the compiler source, build and
+verification scripts, and supporting files in this repository, are licensed
+under the GNU General Public License version 3 (GPL-3.0; see LICENSE).
+
+Upstream sources
+----------------
+
+1. OISD NSFW
+   Maintainer: Stephan van Ruth
+   Project: https://oisd.nl/ and https://github.com/sjhgvr/oisd
+   Source file: https://raw.githubusercontent.com/sjhgvr/oisd/main/domainswild2_nsfw.txt
+   Licence: GNU General Public License version 3 (GPL-3.0)
+
+2. HaGeZi NSFW
+   Maintainer: HaGeZi
+   Project: https://github.com/hagezi/dns-blocklists
+   Source file: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/nsfw-onlydomains.txt
+   Licence: GNU General Public License version 3 (GPL-3.0)
+
+Modifications made during build (dated 2026-12-24)
+--------------------------------------------------
+
+When compiling `blocklist.ccbl1` from the two upstream lists (and exporting the
+corresponding `domains.txt.gz` source attached to each release), the build tool
+applies the following changes:
+
+1. Normalisation: trims surrounding whitespace, lowercases ASCII letters,
+   strips a single trailing dot, removes comment and blank lines, and skips
+   malformed lines, IPv4 addresses, and bare single-label names outside the
+   four adult endings (`adult`, `porn`, `sex`, `xxx`).
+2. Deduplication: merges both upstream lists into one deduplicated set of
+   domain names and encodes them into a sorted table of SipHash-2-4 hashes
+   paired with a Bloom filter.
+3. Canary entry: adds `example.com` so a client can confirm that local DNS
+   filtering is active.
