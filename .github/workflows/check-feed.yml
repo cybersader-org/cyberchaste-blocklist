@@ -1,0 +1,40 @@
+name: Block list feed health check
+
+# Checks once a day that the newest public block list release is younger than
+# three days and that its manifest.json and blocklist.ccbl1 download cleanly
+# and match in size and SHA-256.
+#
+# Runs on GitHub's standard public-repository runner (free, no paid minutes,
+# read-only permissions, no secrets). When this workflow fails, GitHub emails
+# the user who created the workflow (or last edited its schedule or re-enabled
+# it) provided that user is watching this repository and has GitHub Actions
+# email notifications turned on in Settings -> Notifications -> System -> Actions.
+
+on:
+  schedule:
+    # Run daily at 08:17 UTC, roughly two hours after the every-two-days
+    # 06:00-06:30 UTC publish window. Minute :17 avoids top-of-hour queue spikes.
+    - cron: '17 8 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-feed
+  cancel-in-progress: false
+
+jobs:
+  check-feed:
+    name: Check latest block list release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Verify newest release is under 3 days old and matches manifest
+        shell: bash
+        run: python3 -I check-feed.py --summary-file "$GITHUB_STEP_SUMMARY"

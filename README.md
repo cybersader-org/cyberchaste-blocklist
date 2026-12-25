@@ -59,3 +59,11 @@ python3 build-and-verify.py verify blocklist.ccbl1 \
 ```
 
 Once the production key is created offline, its public key will also be published under `keys/`.
+
+## Daily feed health check
+
+`.github/workflows/check-feed.yml` runs `check-feed.py` once a day at 08:17 UTC using read-only permissions (`contents: read`) and no secrets. It fetches `releases/latest/download/manifest.json`, checks that `built_at` is younger than 72 hours (3 days), and streams the referenced `blocklist.ccbl1` file to confirm its exact byte size and SHA-256 digest match the manifest. You can run the same check locally with Python 3:
+
+```bash
+python3 check-feed.py
+```
